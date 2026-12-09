@@ -5,8 +5,9 @@ import model.dto.CalcDto;
 import java.util.List;
 
 public interface CalcService {
-    List<CalcDto> findAll();
+    List<CalcDto> findAll(int page, int size);
+    int count();
     CalcDto find(int id);
-    void add(CalcDto dto);
+    void add(String expression);
     void delete(int id);
 }

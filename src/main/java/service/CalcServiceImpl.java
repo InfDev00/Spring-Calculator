@@ -17,8 +17,14 @@ public class CalcServiceImpl implements CalcService {
     }
 
     @Override
-    public List<CalcDto> findAll() {
-        return repository.findAll();
+    public List<CalcDto> findAll(int page, int size) {
+        int offset = (page - 1) * size;
+        return repository.findAll(offset, size);
+    }
+
+    @Override
+    public int count() {
+        return repository.count();
     }
 
     @Override
@@ -27,8 +33,8 @@ public class CalcServiceImpl implements CalcService {
     }
 
     @Override
-    public void add(CalcDto dto) {
-        repository.insert(dto);
+    public void add(String expression) {
+        repository.insert(new CalcDto(expression, Calculator.evaluate(expression)));
     }
 
     @Override
